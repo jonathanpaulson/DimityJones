@@ -1,0 +1,253 @@
+D = open('0').read()
+
+D = D[D.index('eighty-nine puzzles:'):]
+D = D[D.index('01:'):]
+
+CHECKSUM = {}
+for line in D.splitlines()[:89]:
+    id_, hash_ = line.split()
+    id_ = id_.removesuffix(':')
+    CHECKSUM[int(id_)] = hash_
+
+D = D[D.index('#####'):]
+D = D[5:]
+
+def advance(S):
+    return S[S.index('#####'):][5:]
+
+def decipher1(D):
+    D1 = []
+    for i in range(len(D)):
+        if i<=len(D)-1-i:
+            D1.append(D[i])
+        if i<len(D)-1-i:
+            D1.append(D[len(D)-1-i])
+        else:
+            break
+    D1 = ''.join(D1)
+    return D1
+D1 = decipher1(D)
+
+def f2(S):
+    sentences = S.split('.')
+    ret = []
+    for sentence in sentences:
+        words = sentence.split(' ')
+        new_sentence = ' '.join(reversed(words))
+        ret.append(new_sentence)
+    return '.'.join(ret)
+E2 = """
+liability of Limitation.risk own my at amusement the enter puzzler"), "the as to referred (hereinafter client the I,
+.puzzler the me, befall should that mental, or physical injuries, or damages, loss, any for responsibility no assume amusement the of operators and management The .puzzles and blackmail, emotional deception, lights, strobing and/or bright distortions, perceptual challenges, cognitive obstacles, to exposed be may I amusement, the of course the in that acknowledge puzzler, the I, .liability all from amusement the of operators and management the exempt hereby sentence, next the aloud saying by puzzler, the I, .contract verbal this of terms the to agree solemnly and understand hereby "I
+.time! fun a puzzler, the me, wish amusement the of operators and management the Finally,   "
+
+"""
+assert f2(f2(E2)) == E2
+
+D2 = D1[D1.index('#####'):][5:]
+D2 = f2(D2)
+
+def f3(S):
+    words = S.split(' ')
+    ret = []
+    for word in words:
+        ret.append(''.join(reversed(word)))
+    return ' '.join(ret)
+
+E3 = """
+roF siht ,eno uoy lliw ton deen ot redisnoc ,secnetnes tub ylno .sdrow sihT emit ll'ew ylpmis enifed a drow sa revetahw sretcarahc llaf neewteb owt ,secaps ro neewteb a ecaps dna eht trats ro dne fo eht .txetrehpic nI( eht suoiverp ,ecnetnes rof ,elpmaxe ,"ll'ew" ,",secaps" dna ".txetrehpic" -- htiw eht noitautcnup skram -- dluow hcae eb deredisnoc eno ).drow dnA( eton taht ni TAHT ,ecnetnes eht elbuod noitatouq skram emoceb trap fo eht sdrow er'yeht ,gnithgilhgih )!oot ,oS ot peek ,gnidaer tsuj od ro( odnu -- ti stnuoma ot eht emas )!gniht ot eht tser fo eht txetrehpic tahw sah neeb enod ot siht s'hpargarap .sdrow
+""".strip()
+assert f3(f3(E3)) == E3
+
+D3 = D2[D2.index('#####'):][5:]
+D3 = f3(D3)
+
+def f4(S,key_blocksize):
+    key,blocksize = key_blocksize
+    key = [x-1 for x in key]
+    ret = []
+    for i in range(0, len(S), blocksize):
+        if i+blocksize-1<len(S):
+            for j in key:
+                if i+j<len(S):
+                    ret.append(S[i+j])
+        else:
+            ret.extend(S[i:])
+    return ''.join(ret)
+
+D4 = D3[D3.index('#####'):][5:]
+f4_key = ([3,2,1,7,6,5],8)
+D4 = f4(D4,f4_key)
+
+assert D4 == open('4').read()
+
+# "YOU " (7)
+# "ARE " (6)
+# "WELC" (8)
+# "OME " (3)
+# "TO T" (2)
+# "HE P" (1)
+# "UZZL" (9)
+# "E CA" (5)
+# "STLE" (4)
+
+f5_key = ([7,6,8,3,2,1,9,5,4], 9)
+D5 = D4[D4.index('#####'):][5:]
+D5 = f4(D5, f5_key)
+
+# "RE" (2)
+# "MEMBER AL" (9)
+# "W" (1)
+# "AYS W" (5)
+# "HERE YOU" (8)
+# " HAV" (4)
+# "E BEEN" (6)
+
+# "THESE A" (7)
+# "RE NOT NEE" (10)
+# "DED" (3)
+
+f6_key = ([2,9,1,5,8,4,6], 9)
+D6 = advance(D5)
+D6 = f4(D6, f6_key)
+#print(D6, end='')
+
+
+# 83 spaces
+f7_input = """
+"we" (7)
+
+"ing" (4)
+
+"ors " (14)
+
+"visit" (6)
+
+"with a" (1)
+
+"nswers should not be made to wait if visit" (15)
+
+"lcome at all times in the castle when puzzl" (11)
+
+" persons who see doctor mogh will likely regret be" (8)
+
+"in lieu of a dog any cat or domesticated pet will s" (3)
+
+"if doctor mogh agrees to see us we hereby solemnly s" (5)
+
+"s to doctor mogh are welcome as long as every visitor " (10)
+
+"ar that we will obey all posted and unposted rules that " (12)
+
+"ppropriate precautions every person shall have a wonderful " (13)
+
+" puzzlers who meet doctor mogh should always remember to greet her " (2)
+
+"alth rewards the swiftest and the daring, but beauty will enrich who does the star" (9)
+""".strip()
+
+
+# "visit" (6)
+# "ing" (4)
+# " puzzlers who meet doctor mogh should always remember to greet her " (2)
+# "with a" (1)
+# "we" (7)
+
+# "lcome at all times in the castle when puzzl" (11)
+# " persons who see doctor mogh will likely regret be" (8)
+# "s to doctor mogh are welcome as long as every visitor " (10)
+# "nswers should not be made to wait if visit" (15)
+# "ors " (14)
+# "ppropriate precautions every person shall have a wonderful " (13)
+# "if doctor mogh agrees to see us we hereby solemnly s" (5)
+# "ar that we will obey all posted and unposted rules that " (12)
+# "in lieu of a dog any cat or domesticated pet will s" (3)
+# "alth rewards the swiftest and the daring, but beauty will enrich who does the star" (9)
+
+SIZES = []
+BY_SIZE = {}
+for line in f7_input.split('\n\n'):
+    S,value = line.split(' (')
+    S = S[1:][:-1]
+    value = int(value[:-1])
+    sz = len(S)
+    SIZES.append(sz)
+    BY_SIZE[sz] = (S,sz,value)
+for a in range(2**len(SIZES)):
+    score = 0
+    U = set()
+    for b in range(len(SIZES)):
+        if a & (2**b):
+            score += SIZES[b]
+            U.add(BY_SIZE[SIZES[b]])
+    if score==83:
+        #print(U)
+        pass
+
+f7_key = ([6,4,2,1,7], 7)
+D7 = advance(D6)
+D7 = f4(D7, f7_key)
+
+I8 = [2095, 845, 8673, 3547, 8478, 8780, 4695, 1987, 3114, 2335, 1461, 2698, 6850, 4556, 6976, 3021, 5441, 5657, 7737, 5780]
+T8 = 29290
+f8_key = ([2, 11, 8, 1, 10, 9, 3, 6], 11)
+if f8_key is None:
+    for a in range(2**len(I8)):
+        score = 0
+        U = []
+        for b in range(len(I8)):
+            if a & (2**b):
+                score += I8[b]
+                U.append((I8[b], b))
+        if score == T8:
+            U = sorted(U)
+            f8_key = [i+1 for _v,i in U]
+    f8_key = (f8_key, max(f8_key))
+D8 = advance(D7)
+D8 = f4(D8, f8_key)
+#print(D8,end='')
+
+"""
+Apples, bitten, cause delight.     1, 2, 3, 4
+Beaten dogs prove shabby sights.   1, 2, 3, 4, 5
+Ballet dancers may wear tights.    1, 2, 3, 5, 4
+Friends and family never fight.    4, 1, 2, 5, 3
+
+For persons who're reshelving tomes, this order helps them find them homes.
+2, 6, 12, 7, 11, 10, 5, 3, 8, 1, 9, 4.
+"""
+S = "for persons who're reshelving tomes, this order helps them find them homes".split()
+S = [(w,i+1) for i,w in enumerate(S)]
+S = sorted(S)
+S = [i for _w,i in S]
+f9_key = [0 for _ in range(len(S))]
+for j,i in enumerate(S):
+    f9_key[i-1] = j+1
+f9_key = [4,1,2,5,3,6,12,7,11,10]
+f9_key = (f9_key, max(f9_key))
+
+D9 = advance(D8)
+D9 = f4(D9, f9_key)
+
+"""
+These make up words like feathers make birds.
+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+"""
+f10_key = '?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?'
+f10_key = f10_key.split(', ')
+
+
+S = 'These make up words like feathers make birds.'
+S = [c.lower() for c in S if c.isalpha()]
+assert len(f10_key) == len(S)
+
+S = [(c,i) for i,c in enumerate(S)]
+S = sorted(S)
+S = [i for _c,i in S]
+for j,i in enumerate(S):
+    f10_key[i] = j+1
+f10_key = (f10_key, max(f10_key))
+
+D10 = advance(D9)
+D10 = f4(D10, f10_key)
+print(D10, end='')

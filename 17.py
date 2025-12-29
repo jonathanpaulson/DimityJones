@@ -1,0 +1,538 @@
+D = open('0').read()
+
+D = D[D.index('eighty-nine puzzles:'):]
+D = D[D.index('01:'):]
+
+CHECKSUM = {}
+for line in D.splitlines()[:89]:
+    id_, hash_ = line.split()
+    id_ = id_.removesuffix(':')
+    CHECKSUM[int(id_)] = hash_
+
+D = D[D.index('#####'):]
+D = D[5:]
+
+def advance(S):
+    return S[S.index('#####'):][5:]
+
+def decipher1(D):
+    D1 = []
+    for i in range(len(D)):
+        if i<=len(D)-1-i:
+            D1.append(D[i])
+        if i<len(D)-1-i:
+            D1.append(D[len(D)-1-i])
+        else:
+            break
+    D1 = ''.join(D1)
+    return D1
+D1 = decipher1(D)
+
+def f2(S):
+    sentences = S.split('.')
+    ret = []
+    for sentence in sentences:
+        words = sentence.split(' ')
+        new_sentence = ' '.join(reversed(words))
+        ret.append(new_sentence)
+    return '.'.join(ret)
+E2 = """
+liability of Limitation.risk own my at amusement the enter puzzler"), "the as to referred (hereinafter client the I,
+.puzzler the me, befall should that mental, or physical injuries, or damages, loss, any for responsibility no assume amusement the of operators and management The .puzzles and blackmail, emotional deception, lights, strobing and/or bright distortions, perceptual challenges, cognitive obstacles, to exposed be may I amusement, the of course the in that acknowledge puzzler, the I, .liability all from amusement the of operators and management the exempt hereby sentence, next the aloud saying by puzzler, the I, .contract verbal this of terms the to agree solemnly and understand hereby "I
+.time! fun a puzzler, the me, wish amusement the of operators and management the Finally,   "
+
+"""
+assert f2(f2(E2)) == E2
+
+D2 = D1[D1.index('#####'):][5:]
+D2 = f2(D2)
+
+def f3(S):
+    words = S.split(' ')
+    ret = []
+    for word in words:
+        ret.append(''.join(reversed(word)))
+    return ' '.join(ret)
+
+E3 = """
+roF siht ,eno uoy lliw ton deen ot redisnoc ,secnetnes tub ylno .sdrow sihT emit ll'ew ylpmis enifed a drow sa revetahw sretcarahc llaf neewteb owt ,secaps ro neewteb a ecaps dna eht trats ro dne fo eht .txetrehpic nI( eht suoiverp ,ecnetnes rof ,elpmaxe ,"ll'ew" ,",secaps" dna ".txetrehpic" -- htiw eht noitautcnup skram -- dluow hcae eb deredisnoc eno ).drow dnA( eton taht ni TAHT ,ecnetnes eht elbuod noitatouq skram emoceb trap fo eht sdrow er'yeht ,gnithgilhgih )!oot ,oS ot peek ,gnidaer tsuj od ro( odnu -- ti stnuoma ot eht emas )!gniht ot eht tser fo eht txetrehpic tahw sah neeb enod ot siht s'hpargarap .sdrow
+""".strip()
+assert f3(f3(E3)) == E3
+
+D3 = D2[D2.index('#####'):][5:]
+D3 = f3(D3)
+
+def f4(S,key_blocksize):
+    key,blocksize = key_blocksize
+    key = [x-1 for x in key]
+    ret = []
+    for i in range(0, len(S), blocksize):
+        if i+blocksize-1<len(S):
+            for j in key:
+                if i+j<len(S):
+                    ret.append(S[i+j])
+        else:
+            ret.extend(S[i:])
+    return ''.join(ret)
+
+D4 = D3[D3.index('#####'):][5:]
+f4_key = ([3,2,1,7,6,5],8)
+D4 = f4(D4,f4_key)
+
+assert D4 == open('4').read()
+
+# "YOU " (7)
+# "ARE " (6)
+# "WELC" (8)
+# "OME " (3)
+# "TO T" (2)
+# "HE P" (1)
+# "UZZL" (9)
+# "E CA" (5)
+# "STLE" (4)
+
+f5_key = ([7,6,8,3,2,1,9,5,4], 9)
+D5 = D4[D4.index('#####'):][5:]
+D5 = f4(D5, f5_key)
+
+# "RE" (2)
+# "MEMBER AL" (9)
+# "W" (1)
+# "AYS W" (5)
+# "HERE YOU" (8)
+# " HAV" (4)
+# "E BEEN" (6)
+
+# "THESE A" (7)
+# "RE NOT NEE" (10)
+# "DED" (3)
+
+f6_key = ([2,9,1,5,8,4,6], 9)
+D6 = advance(D5)
+D6 = f4(D6, f6_key)
+#print(D6, end='')
+
+
+# 83 spaces
+f7_input = """
+"we" (7)
+
+"ing" (4)
+
+"ors " (14)
+
+"visit" (6)
+
+"with a" (1)
+
+"nswers should not be made to wait if visit" (15)
+
+"lcome at all times in the castle when puzzl" (11)
+
+" persons who see doctor mogh will likely regret be" (8)
+
+"in lieu of a dog any cat or domesticated pet will s" (3)
+
+"if doctor mogh agrees to see us we hereby solemnly s" (5)
+
+"s to doctor mogh are welcome as long as every visitor " (10)
+
+"ar that we will obey all posted and unposted rules that " (12)
+
+"ppropriate precautions every person shall have a wonderful " (13)
+
+" puzzlers who meet doctor mogh should always remember to greet her " (2)
+
+"alth rewards the swiftest and the daring, but beauty will enrich who does the star" (9)
+""".strip()
+
+
+# "visit" (6)
+# "ing" (4)
+# " puzzlers who meet doctor mogh should always remember to greet her " (2)
+# "with a" (1)
+# "we" (7)
+
+# "lcome at all times in the castle when puzzl" (11)
+# " persons who see doctor mogh will likely regret be" (8)
+# "s to doctor mogh are welcome as long as every visitor " (10)
+# "nswers should not be made to wait if visit" (15)
+# "ors " (14)
+# "ppropriate precautions every person shall have a wonderful " (13)
+# "if doctor mogh agrees to see us we hereby solemnly s" (5)
+# "ar that we will obey all posted and unposted rules that " (12)
+# "in lieu of a dog any cat or domesticated pet will s" (3)
+# "alth rewards the swiftest and the daring, but beauty will enrich who does the star" (9)
+
+SIZES = []
+BY_SIZE = {}
+for line in f7_input.split('\n\n'):
+    S,value = line.split(' (')
+    S = S[1:][:-1]
+    value = int(value[:-1])
+    sz = len(S)
+    SIZES.append(sz)
+    BY_SIZE[sz] = (S,sz,value)
+for a in range(2**len(SIZES)):
+    score = 0
+    U = set()
+    for b in range(len(SIZES)):
+        if a & (2**b):
+            score += SIZES[b]
+            U.add(BY_SIZE[SIZES[b]])
+    if score==83:
+        #print(U)
+        pass
+
+f7_key = ([6,4,2,1,7], 7)
+D7 = advance(D6)
+D7 = f4(D7, f7_key)
+
+I8 = [2095, 845, 8673, 3547, 8478, 8780, 4695, 1987, 3114, 2335, 1461, 2698, 6850, 4556, 6976, 3021, 5441, 5657, 7737, 5780]
+T8 = 29290
+f8_key = ([2, 11, 8, 1, 10, 9, 3, 6], 11)
+if f8_key is None:
+    for a in range(2**len(I8)):
+        score = 0
+        U = []
+        for b in range(len(I8)):
+            if a & (2**b):
+                score += I8[b]
+                U.append((I8[b], b))
+        if score == T8:
+            U = sorted(U)
+            f8_key = [i+1 for _v,i in U]
+    f8_key = (f8_key, max(f8_key))
+D8 = advance(D7)
+D8 = f4(D8, f8_key)
+#print(D8,end='')
+
+"""
+Apples, bitten, cause delight.     1, 2, 3, 4
+Beaten dogs prove shabby sights.   1, 2, 3, 4, 5
+Ballet dancers may wear tights.    1, 2, 3, 5, 4
+Friends and family never fight.    4, 1, 2, 5, 3
+
+For persons who're reshelving tomes, this order helps them find them homes.
+2, 6, 12, 7, 11, 10, 5, 3, 8, 1, 9, 4.
+"""
+S = "for persons who're reshelving tomes, this order helps them find them homes".split()
+S = [(w,i+1) for i,w in enumerate(S)]
+S = sorted(S)
+S = [i for _w,i in S]
+f9_key = [0 for _ in range(len(S))]
+for j,i in enumerate(S):
+    f9_key[i-1] = j+1
+f9_key = [4,1,2,5,3,6,12,7,11,10]
+f9_key = (f9_key, max(f9_key))
+
+D9 = advance(D8)
+D9 = f4(D9, f9_key)
+
+"""
+These make up words like feathers make birds.
+?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+"""
+
+def invertPerm(P):
+    ret = [0 for _ in range(len(P))]
+    for j,i in enumerate(P):
+        ret[i-1] = j+1
+    return ret
+
+
+def alphaKey(S):
+    S = [c.lower() for c in S if c.isalpha()]
+    S = [(c,i+1) for i,c in enumerate(S)]
+    S = sorted(S)
+    S = [i for _c,i in S]
+    key = invertPerm(S)
+    return (key, max(key))
+
+
+S = 'These make up words like feathers make birds.'
+f10_key = alphaKey(S)
+assert len(f10_key[0]) == len('?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?'.split(', '))
+
+D10 = advance(D9)
+D10 = f4(D10, f10_key)
+
+I11 = """
+The ?????? ?????? is a book that you at ????? ???? must ????.
+35, 15, 8, 29, 41, 47, 48, 20, 9, 7, 1, 32, 36, 21, 10, 17, 33, 2, 6, 24, 25, 18, 37, 16, 3, 38, 45, 26, 42, 4, 39, 11, 44, 12, 31, 46, 30, 5, 14, 13, 23, 43, 34, 40, 22, 27, 28, 19
+"""
+
+text, ns = I11.strip().split('\n')
+ns = [int(x) for x in ns.split(', ')]
+assert len(ns) == len(set(ns))
+ns = invertPerm(ns)
+text2 = [c.lower() for c in text if c.isalpha() or c=='?']
+text2 = [(i,c) for i,c in enumerate(text2)]
+assert len(ns) == len(text2)
+text2 = [text2[x-1] for x in ns]
+
+solved = list('The ?????? ?????? is a book that you at ????? ???? must ????.')
+I = []
+for si,c in enumerate(solved):
+    if c.isalpha() or c=='?':
+        I.append(si)
+
+prev = None
+for ti,(i,c) in enumerate(text2):
+    if c!='?':
+        prev = (i,c)
+    else:
+        if prev is None:
+            text2[ti] = (i, 'a')
+        elif i > prev[0]:
+            text2[ti] = (i, prev[1])
+        else:
+            text2[ti] = (i, chr(ord(prev[1])+1))
+        prev = text2[ti]
+
+#text2[4] = (text2[4][0], 'a')
+#text2[35] = (text2[35][0], 't')
+#text2[40] = (text2[40][0], 'u')
+#text2[45] = (text2[45][0], 'y')
+#text2[46] = (text2[46][0], 'z')
+#text2[47] = (text2[47][0], 'z')
+for ti,(i,c) in enumerate(text2):
+    if solved[I[i]]=='?' and c!='?':
+        solved[I[i]] = c
+solved = 'The puzzle castle is a book that you at every page must look.'
+solution = 'puzzle castle every page look'
+
+d11_key = alphaKey(solution)
+D11 = advance(D10)
+D11 = f4(D11, d11_key)
+
+I12 = """
+??? ???? ??? ????? ????, ???????, ??????, ?????, ????, ??? ?????????? ?? ???? ???????? ??? ???? ?????? ???? ???????? ?? ???? ?? ???????????? ????????????? ???.
+128, 73, 120, 101, 1, 56, 18, 102, 37, 19, 91, 48, 127, 103, 38, 126, 74, 85, 14, 92, 20, 125, 21, 64, 104, 39, 33, 75, 121, 86, 105, 40, 106, 41, 49, 87, 15, 59, 2, 93, 107, 3, 65, 16, 34, 76, 122, 88, 108, 22, 23, 66, 109, 42, 77, 35, 110, 43, 50, 94, 95, 24, 67, 111, 25, 68, 12, 26, 4, 69, 17, 55, 123, 96, 112, 97, 84, 124, 51, 98, 44, 113, 45, 27, 62, 114, 78, 36, 28, 115, 46, 29, 89, 116, 79, 63, 5, 57, 30, 6, 70, 7, 60, 82, 47, 8, 11, 31, 117, 52, 13, 9, 61, 118, 90, 10, 71, 99, 83, 80, 100, 53, 119, 54, 81, 72, 58, 32, 129
+"""
+text, ns = I12.strip().split('\n')
+ns = [int(x) for x in ns.split(', ')]
+assert len(ns) == len(set(ns))
+ns = invertPerm(ns)
+text2 = [c.lower() for c in text if c.isalpha() or c=='?']
+text2 = [(i,c) for i,c in enumerate(text2)]
+assert len(ns) == len(text2)
+text2 = [text2[x-1] for x in ns]
+
+solved = list(text)
+I = []
+for si,c in enumerate(solved):
+    if c.isalpha() or c=='?':
+        I.append(si)
+
+text2[127] = (text2[127][0], 'y')
+text2[72] = (text2[72][0], 'o')
+text2[55] = (text2[55][0], 'k')
+text2[36] = (text2[36][0], 'h')
+text2[35] = (text2[35][0], 'g')
+prev = None
+for ti,(i,c) in enumerate(text2):
+    #print(i,c)
+    if c!='?':
+        prev = (i,c)
+    else:
+        if prev is None:
+            text2[ti] = (i, 'a')
+        elif i > prev[0]:
+            text2[ti] = (i, prev[1])
+        else:
+            text2[ti] = (i, chr(ord(prev[1])+1))
+        prev = text2[ti]
+for ti,(i,c) in enumerate(text2):
+    pass
+    #print(ti,i,c)
+
+for ti,(i,c) in enumerate(text2):
+    if solved[I[i]]=='?' and c!='?':
+        solved[I[i]] = c
+
+solved = ''.join(solved)
+assert solved == 'you take the sixth word, seventh, fourth, third, last, and fourteenth of this sentence and just squish them together to make an alphabetical transposition key.'
+words = solved.split()
+solution = words[5]+words[6]+words[3]+words[2]+words[-1]+words[13]
+key_12 = alphaKey(solution)
+
+D12 = advance(D11)
+D12 = f4(D12, key_12)
+
+# 13
+hint_key = alphaKey("need a hint")
+I13_hint = """
+tiimy Dththug tohaen o ptarluicart w ,rdapopegnri tawinae d csegnmi seomtawh oeutp ofla cea in l ovte lteer,hgmit  juebt  as c .ue
+
+l(Afid  ynous reti'lln inee d naf otoheni ht,r ua"e nosthihr nte" nas  aalpteabichalnatrsp osnoti kieyd toec ipt erhihs:\"\"
+\"
+A
+-otdr wwo noa rsuphn t hlieonte vtre  eelemdreD nimdiit,sywa  fo myon  asnanfothyre ro  d,ppraeoarwe niliagreri int.
+\"\"\")
+""".strip()
+
+hint_key = alphaKey("another hint")
+another_hint = """
+A-oor dtww np raosuhne ht lione vettr  rleeemdeDiimn dit,fways  o aonym  snyfonathre,o r  dppweoarare rliinager
+in it.""".strip()
+#print(f4(another_hint, hint_key))
+
+I13 = """
+H.:
+
+(I mean nothing puritanical by resorting thus to your initial, my
+sweet woodchuck; I am only practicing nonchalance!)
+
+It has been eleven years since that lucky, magical day that I and you
+first met. I'll never forget how you primed my unpurring pump with
+your zany jokes and soft, smiling eyes. Zowie!
+
+And I remember your first letter's charming evasiveness and truly
+touching reluctance to come right out and announce your smittenness!
+(Now, of course, I know that you'd fallen in love with me, too. How
+utterly exhilarating to think it, to be able to say it truthfully!)
+
+And ever since, nothing's been able to dampen my happiness for long.
+
+I eagerly await the next letter from you. Whether you write a lot or
+a little is not of prime importance. Just write!
+
+Love, S.
+""".strip()
+#for i,c in enumerate(I13):
+#    print(i,c)
+
+# Dimity thought that one particular word, appearing twice and seeming somewhat out of place in a love letter, might just be a clue.
+# A two-word noun phrase in the love letter reminded Dimity of, was a synonym for, another word appearing earlier in it.
+
+# prime?
+# first letter == initial?
+
+def is_prime(n):
+    if n<=1:
+        return False
+    i = 2
+    while i*i<=n:
+        if n%i==0:
+            return False
+        i += 1
+    return True
+
+solution = []
+words = I13.split()
+for i,w in enumerate(words):
+    w = ''.join([c for c in w if c.isalpha()])
+    if is_prime(i+1):
+        solution.append(w[0].lower())
+solution = ''.join(solution)
+key_13 = alphaKey(solution)
+D13 = advance(D12)
+D13 = f4(D13, key_13)
+
+key_14 = alphaKey('behold my genius')
+D14 = advance(D13)
+D14 = f4(D14, key_14)
+
+W = ["ASWHIRST", "WILL_LIV", "TAKE_TOO", "SHE_EASI", "LY_ARTHE"]
+START = ['WHIRL_LIKE_T']
+for a in range(8):
+    for b in range(8):
+        for s in START:
+            x = s
+            for i in range(4):
+                x += W[3][(a+i)%len(W[0])]
+            for i in range(4):
+                x += W[4][(b+i)%len(W[0])]
+solution = 'WHIRL_LIKE_THE_EARTH'.replace('_', ' ').lower()
+key_15 = alphaKey(solution)
+D15 = advance(D14)
+D15 = f4(D15, key_15)
+
+# 16
+# five wheels of different sizes but with a visible window of five characters apiece
+W1 = ["when_dissolving_", "your_being_so_that", "_your_stock_of_primetime_", "games_is_sufficiently", "_hardy_remember_salt"]
+# solvi ng_so metim es_is _hard
+W2 = ["we_nevertheless_", "want_to_let_you_know", "_that_down_around_", "your_neck_of_the_woods", "_is_an_unguarded_grove"]
+# never _let_ down_ your_ guard
+solution = 'solvi ng_so metim es_is _hard never _let_ down_ your_ guard'
+key_16 = alphaKey(solution)
+D16 = advance(D15)
+D16 = f4(D16, key_16)
+
+# 17
+WORDS = set(open("words_alpha.txt").read().splitlines())
+
+def getWords(puzzle, so_far=''):
+    if len(puzzle) == 0:
+        if so_far in WORDS:
+            yield so_far
+    else:
+        for c in puzzle[0]:
+            yield from getWords(puzzle[1:], so_far+c)
+
+
+"""
+Threnody
+By Mildred ??gh
+
+I was young once and knew what it was to be loved.
+My admirers were many, and p?ea??? ?n? sighed.
+Now I'm old, and that dist?r?, hard-booted, soft-gloved,
+We call Age, has be??a?ed me; my beauty has ?DIED?
+
+I was wise once and knew what it meant to be asked
+To d?????e?al? ???t?may? ?___?, or should?c??e to ???
+I am ignorant now. That red-haired, black-masked
+racketeer we call being has bankrupted me.
+
+? ?a? in?o?ent ?n????n??as ?ur? as the globe?
+Effervescence??p-b????i?g in?nat?ral ?tre??s.
+N?? I'm guilty ?- or?s? ???t incarnad?n?????ed,
+Powd??ed? pe?iwi?g?? ??_?_ ?? ???l L?fe? a??lea?t? de?ms?
+
+T?me??s ?????mel?ss, inve?er?te ?hi??.
+?__?_ __??? ?__??__ __??? ?????__??_ ?_ _? __?_?.
+"""
+
+# ['riyal', 'snarl', 'shall', 'shako', 'miami', 'mayan', 'unbar', 'unfar', 'unwax'
+
+P0 = [
+    ["u", "y", "u", "d", "e"],
+    ["g", "k", "p", "a", "i"],
+    ["g", "h", "j", "h", "e"],
+    ["w", "i", "d", "j", "l"],
+]
+# died
+#print(list(getWords(P0)))
+P1 = [
+    ["r", "e", "x", "s", "j", "m", "u"],
+    ["b", "k", "i", "n", "a", "j", "h"],
+    ["a", "b", "g", "k", "y", "f", "w"],
+    ["r", "j", "a", "c", "l", "m", "k"],
+    ["r", "i", "o", "b", "x", "n", "l"],
+]
+# shall
+#print(list(getWords(P1)))
+key_17 = alphaKey('diedshall')
+#print(key_17)
+D17 = advance(D16)
+D17 = f4(D17, key_17)
+print(D17, end='')
+
+# 18
+P = [
+    ["u", "l", "w", "i", "m"],
+    ["q", "g", "i", "k", "p"],
+    ["y", "k", "f", "z", "g"],
+    ["z", "v", "c", "d", "f"],
+    ["x", "b", "v", "j", "w"],
+]
+import itertools
+def getWordsAnyOrder(P):
+    for P2 in itertools.permutations(P):
+        yield from getWords(P2)
+#print(list(getWordsAnyOrder(P)))
+key_18 = alphaKey('juicy')
+D18 = f4(advance(D17), key_18)
+#print(D18, end='')
