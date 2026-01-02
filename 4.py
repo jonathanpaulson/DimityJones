@@ -59,6 +59,13 @@ assert f3(f3(E3)) == E3
 D3 = D2[D2.index('#####'):][5:]
 D3 = f3(D3)
 
+# 4
+hint_key = ([8, 7, 6, 5, 4, 3, 2], 8)
+hint = """
+n ytimiDq dekoolsc niagavlluferaeve ta ywmoc yrek tnenopw eht foqlebroodwlzzup lw ehT .eisnottubjesmeht aew sevldfinu erjb ylmroga ;knaly ehs llhof wenkkatrec rj saw nimht tahtjrew erenthgie eleht fo l ehT .mg euqalpkis diasvot ylpmp emoc" c -- "niieht tubww rood bkcol saehgit de
+f sA .tolnO" rogifsim yfdeen stp"ylppa leW ... tahw ,llda saw tutifsim x tahW ?wid erehrif t'ndt?
+""".strip()
+
 def f4(S,key_blocksize):
     key,blocksize = key_blocksize
     key = [x-1 for x in key]
@@ -71,14 +78,14 @@ def f4(S,key_blocksize):
         else:
             ret.extend(S[i:])
     return ''.join(ret)
+assert f4(hint, hint_key) == 'Dimity looked again carefully at every component of the doorbell puzzle. The buttons themselves were uniformly blank; all she knew for certain was that there were eight of them. The plaque said simply to "come in" -- but the door was locked tight. As for "Only misfits need apply" ... Well, what was a misfit? What here didn\'t fit?'
+
+hint2 = """
+hzag reHhtfird epnwod dezeht ot xm rood at.
+""".strip()
+assert f4(hint2, hint_key) == 'Her gaze drifted down to the door mat.'
 
 D4 = D3[D3.index('#####'):][5:]
-D4 = f4(D4,f4_key)
 f4_key = ([3,2,1,7,6,5],8)
-
-assert D4 == open('4').read_text()
-
-f5_key = ([8,3,2,1,9,5,4], 9)
-D5 = D4[D4.index('#####'):][5:]
-D5 = f4(D5, f5_key)
-print(D5,end='')
+D4 = f4(D4,f4_key)
+#print(D4,end='')
