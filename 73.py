@@ -3792,25 +3792,31 @@ To man the well and douse the fires that in the mine still burn."""
 D72 = add89(advance(D71), solution, False)
 #print(D72,end='')
 
+assert D72 == open('72').read()
+
 # 73
 def doCapitalize(S):
     NEW_S = []
     in_quote = False
     should_capitalize = True
-    for c in S:
+    for i,c in enumerate(S):
         if should_capitalize and c.isalpha():
             NEW_S.append(c.upper())
             should_capitalize = False
         else:
             NEW_S.append(c)
         if c in '".\n':
-            should_capitalize = True
             if c=='"':
                 if in_quote:
-                    should_capitalize = False
                     in_quote = False
                 else:
+                    should_capitalize = True
                     in_quote = True
+            else:
+                if c=='.' and S[i-1]=='.' and S[i-2]=='.':
+                    should_capitalize = False
+                else:
+                    should_capitalize = True
     return ''.join(NEW_S)
 
 def findFix(have, want, currentSolution) -> str:
@@ -3926,7 +3932,7 @@ START = """
 
 Meanwhile, far 3G, 3X 29 2J 07 3O 12 07 36.
 """.strip()
-START_OPTS = ["a", "air", "an", "and", "antlers", "are", "arms", "asks", "at", "away", "back", "bar", "Barry", "battery", "be", "bear", "better", "big", "bloody", "blows", "bottom", "breaks", "bubbles", "buck", "buffet", "but", "can't", "charge", "close", "club", "country", "course", "date", "dead", "deep", "die", "dives", "do", "does", "don't", "dove", "down", "drink", "duck", "dummy", "even", "face", "fall", "find", "flee", "follow", "for", "forgot", "get", "gives", "glass", "golf", "ground", "half", "harass", "have", "he", "head", "her", "him", "himself", "his", "hit", "hope", "horn", "i", "in", "is", "it", "it's", "just", "later", "lead", "leaves", "let", "likes", "little", "lot", "me", "mean", "my", "name", "nice", "nine", "not", "observes", "odd", "of", "okay", "old", "on", "one", "orders", "out", "pacifist", "park", "picks", "play", "punch", "remembers", "reservations", "returns", "rock", "roll", "says", "she", "single", "snorting", "some", "sorry", "story", "stout", "strikes", "sweet", "table", "takes", "tears", "than", "that", "that's", "the", "then", "these", "they", "this", "time", "to", "up", "visit", "wallet", "watch", "we", "well", "what", "when", "where", "who", "will", "window", "wings", "with", "wound", "you", "your"]
+START_OPTS = ["a", "air", "an", "and", "antlers", "are", "arms", "asks", "at", "away", "back", "bar", "Barry", "battery", "be", "bear", "better", "big", "Bloody", "blows", "bottom", "breaks", "bubbles", "buck", "buffet", "but", "can't", "charge", "close", "club", "country", "course", "date", "dead", "deep", "die", "dives", "do", "does", "don't", "dove", "down", "drink", "duck", "dummy", "even", "face", "fall", "find", "flee", "follow", "for", "forgot", "get", "gives", "glass", "golf", "ground", "half", "harass", "have", "he", "head", "her", "him", "himself", "his", "hit", "hope", "horn", "I", "in", "is", "it", "it's", "just", "later", "lead", "leaves", "let", "likes", "little", "lot", "me", "mean", "my", "name", "nice", "nine", "not", "observes", "odd", "of", "okay", "old", "on", "one", "orders", "out", "pacifist", "park", "picks", "play", "punch", "remembers", "reservations", "returns", "rock", "roll", "says", "she", "single", "snorting", "some", "sorry", "story", "stout", "strikes", "sweet", "table", "takes", "tears", "than", "that", "that's", "the", "then", "these", "they", "this", "time", "to", "up", "visit", "wallet", "watch", "we", "well", "what", "when", "where", "who", "will", "window", "wings", "with", "wound", "you", "your"]
 
 REPLACE = {
     '2V': 'glass',
@@ -3935,7 +3941,7 @@ REPLACE = {
     '00': 'this',
     '01': 'story',
     '02': 'takes',
-    '03': 'at',
+    '03': 'on',
     '04': 'a',
     '14': 'says',
     '0D': 'and',
@@ -3947,13 +3953,9 @@ REPLACE = {
     '1B': 'he',
     '12': 'of',
     '0T': 'they',
-    #'17': 'we',
-    #'03': 'on',
-    #'18': 'have',
-    #'1A': 'reservations',
     '1P': 'what',
     '13': 'course',
-    '2W': 'stout',
+    '2U': 'stout',
     '36': 'dove',
     '06': 'in',
     '2T': 'orders',
@@ -3964,7 +3966,7 @@ REPLACE = {
     '21': 'observes',
     '38': 'table',
     '0B': 'is',
-    '3C': 'bloody',
+    '3C': 'Bloody',
     '1Z': 'watch',
     '3F': 'with',
     '3D': 'her',
@@ -3984,7 +3986,7 @@ REPLACE = {
     '1W': 'just',
     '1Y': 'your',
     #'20': 'nice',
-    '2Y': 'tears',
+    '2Y': 'dives',
     '0G': 'are',
     '0P': 'club',
     '22': 'battery',
@@ -4036,7 +4038,7 @@ REPLACE = {
     '3A': 'you',
     '2G': 'strikes',
     '16': 'close',
-    '17': 'i',
+    '17': 'I',
     '18': 'forgot',
     '19': 'my',
     '1A': 'wallet',
@@ -4070,6 +4072,20 @@ REPLACE = {
     '3M': "that's",
     '2Q': 'an',
     '2P': 'where',
+    '3N': 'odd',
+    '39': 'name',
+    '2M': 'himself',
+    '3T': 'arms',
+    '3U': 'wings',
+    '41': 'picks',
+    '42': 'up',
+    '2W': 'punch',
+    '2K': 'sorry',
+    '2L': 'for',
+    '37': 'at',
+    '40': 'bottom',
+    '3R': 'half',
+    '3X': 'tears',
 }
 
 SEEN = set()
@@ -4084,16 +4100,17 @@ for k,v in REPLACE.items():
 
 START = doCapitalize(START)
 
-print(sorted(set(START_OPTS) - set(REPLACE.values())))
-print(START)
-print(sorted(set(START_OPTS) - set(REPLACE.values())))
-print(len(sorted(set(START_OPTS) - set(REPLACE.values()))))
+#print(sorted(set(START_OPTS) - set(REPLACE.values())))
+#print(START)
+#print(sorted(set(START_OPTS) - set(REPLACE.values())))
+#print(len(sorted(set(START_OPTS) - set(REPLACE.values()))))
 
 solution = START
 
 D73 = add89(advance(D72), solution, False)
-print(D73[:1500],end='')
-print()
-TEXT = D73[:1500]
-for i,(c1,c2) in enumerate(zip(solution, TEXT)):
-    print(i,repr(c1),repr(c2))
+print(D73,end='')
+#print(D73[:2000],end='')
+#print()
+#TEXT = D73[:2000]
+#for i,(c1,c2) in enumerate(zip(solution, TEXT)):
+#    print(i,repr(c1),repr(c2))
